@@ -130,36 +130,45 @@ The final section uses the Iris dataset from scikit-learn to confirm that the sk
 
 ## How to Run
 
-**Clone and install dependencies:**
+Prerequisites: [Nix](https://nixos.org/download) with flakes enabled.
+
+This repo's Python environment is fully project-local - a `flake.nix` devShell provides Python and `uv`, and `uv` installs every dependency pinned in `pyproject.toml`/`uv.lock` into a `.venv` inside this directory. Nothing is installed system-wide.
+
+**Clone and enter the dev shell:**
 ```bash
 git clone https://github.com/ehcastroh-teach/Pandas_Data_Analysis.git
 cd Pandas_Data_Analysis
-pip install -r requirements.txt
+
+# Enter the project's dev shell - this also runs `uv sync` automatically
+# the first time, creating .venv with every pinned dependency installed
+nix develop
 ```
 
 **Launch the main notebook:**
 ```bash
-jupyter notebook intro_data_analysis_using_pandas.ipynb
+uv run jupyter notebook intro_data_analysis_using_pandas.ipynb
 ```
 
 Run cells from top to bottom using `Shift + Enter`. The notebook is self-contained - all data files are included in `assets/data/`.
 
 **Launch the homework notebook:**
 ```bash
-jupyter notebook assets/homeworks/hw1_intro_data_analysis_using_pandas.ipynb
+uv run jupyter notebook assets/homeworks/hw1_intro_data_analysis_using_pandas.ipynb
 ```
 
-The homework requires `scikit-learn` for the Iris generalization section. Install it separately if it is not already present:
+The homework requires `scikit-learn` for the Iris generalization section. Add it to the project if it is not already present:
 ```bash
-pip install scikit-learn
+uv add scikit-learn
 ```
 
 **Optional - Excel section:**
 
-The Excel read/write section (Part 2.3) requires `openpyxl` and `xlrd`, which are included in `requirements.txt`. If you encounter an import error, verify both packages are installed:
+The Excel read/write section (Part 2.3) requires `openpyxl` and `xlrd`, which are already pinned in `pyproject.toml`/`uv.lock`. If you encounter an import error, verify both packages are installed:
 ```bash
-pip install openpyxl xlrd
+uv sync
 ```
+
+If you don't use Nix, any Python 3.12+ environment with `uv` installed works the same way: run `uv sync` in place of `nix develop` and use the `uv run ...` commands above unchanged.
 
 ---
 
