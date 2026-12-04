@@ -34,7 +34,7 @@ Open `intro_data_analysis_using_pandas.ipynb` first, then the homework in `asset
 | `assets/data/df_apple.csv` | CSV | Sample Apple stock price data |
 | `assets/data/df_google.csv` | CSV | Sample Google stock price data |
 | `assets/data/storage.csv` | CSV | Generic tabular dataset used for supplementary examples |
-| `pyproject.toml` / `uv.lock` | Config | Pinned dependencies (pandas, numpy, matplotlib, openpyxl, xlrd); install with `uv sync` |
+| `pyproject.toml` / `uv.lock` | Config | Pinned dependencies (pandas, numpy, matplotlib, openpyxl, xlrd, scikit-learn, jupyter); install with `uv sync` |
 
 ---
 
@@ -158,7 +158,7 @@ Run cells from top to bottom using `Shift + Enter`. The notebook is self-contain
 uv run jupyter notebook assets/homeworks/hw1_intro_data_analysis_using_pandas.ipynb
 ```
 
-The homework uses `scikit-learn` for the Iris generalization section.
+The homework uses `scikit-learn` for the Iris generalization section. It is pinned in `pyproject.toml`/`uv.lock` and installed by `uv sync`, so there is nothing extra to set up.
 
 **Note - Excel section:** The Excel read/write section (Part 2.3) needs `openpyxl` and `xlrd`. Both are pinned in `pyproject.toml`/`uv.lock` and installed by the normal `uv sync`, so there is nothing extra to set up.
 
@@ -200,6 +200,8 @@ If you don't use Nix, any Python 3.12+ environment with `uv` installed works the
 The admissions dataset used in Part 2 is sourced from the R Datasets repository (UCBAdmissions). Original dataset credit: P. J. Bickel, E. A. Hammel, and J. W. O'Connell (1975).
 
 The FAO water resource dataset used in the homework is sourced from the Food and Agriculture Organization of the United Nations AQUASTAT database.
+
+The stock price CSVs `assets/data/df_google.csv` and `assets/data/df_apple.csv` originate from UC Berkeley Data-X course materials.
 
 Additional references and inspiration from the Pandas open source project and the broader Python data science community.
 
