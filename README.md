@@ -2,6 +2,8 @@
 
 Pandas is one of the most widely used Python libraries in data science, yet many learners skip past the fundamentals and end up confused later. This repository works through data manipulation from the ground up - constructing DataFrames from raw Python objects, selecting data with precision using label-based and position-based indexers, reading and writing structured files, and running a full exploratory analysis pipeline on real-world datasets. By working through the main notebook and the accompanying homework, you build the muscle memory needed to handle real data confidently.
 
+Open `intro_data_analysis_using_pandas.ipynb` first, then the homework in `assets/homeworks/`. You can read the notebooks on GitHub without installing anything.
+
 ---
 
 ## Learning Objectives
@@ -32,7 +34,7 @@ Pandas is one of the most widely used Python libraries in data science, yet many
 | `assets/data/df_apple.csv` | CSV | Sample Apple stock price data |
 | `assets/data/df_google.csv` | CSV | Sample Google stock price data |
 | `assets/data/storage.csv` | CSV | Generic tabular dataset used for supplementary examples |
-| `requirements.txt` | Config | Python package dependencies (pandas, numpy, matplotlib, openpyxl, xlrd) |
+| `pyproject.toml` / `uv.lock` | Config | Pinned dependencies (pandas, numpy, matplotlib, openpyxl, xlrd); install with `uv sync` |
 
 ---
 
@@ -156,17 +158,9 @@ Run cells from top to bottom using `Shift + Enter`. The notebook is self-contain
 uv run jupyter notebook assets/homeworks/hw1_intro_data_analysis_using_pandas.ipynb
 ```
 
-The homework requires `scikit-learn` for the Iris generalization section. Add it to the project if it is not already present:
-```bash
-uv add scikit-learn
-```
+The homework uses `scikit-learn` for the Iris generalization section.
 
-**Optional - Excel section:**
-
-The Excel read/write section (Part 2.3) requires `openpyxl` and `xlrd`, which are already pinned in `pyproject.toml`/`uv.lock`. If you encounter an import error, verify both packages are installed:
-```bash
-uv sync
-```
+**Note - Excel section:** The Excel read/write section (Part 2.3) needs `openpyxl` and `xlrd`. Both are pinned in `pyproject.toml`/`uv.lock` and installed by the normal `uv sync`, so there is nothing extra to set up.
 
 If you don't use Nix, any Python 3.12+ environment with `uv` installed works the same way: run `uv sync` in place of `nix develop` and use the `uv run ...` commands above unchanged.
 
