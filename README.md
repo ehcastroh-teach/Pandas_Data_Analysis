@@ -201,7 +201,7 @@ The admissions dataset used in Part 2 is sourced from the R Datasets repository 
 
 The FAO water resource dataset used in the homework is sourced from the Food and Agriculture Organization of the United Nations AQUASTAT database.
 
-The stock price CSVs `assets/data/df_google.csv` and `assets/data/df_apple.csv` originate from UC Berkeley Data-X course materials.
+Developed in connection with UC Berkeley Data-X; the stock price CSVs in `assets/data/` (`df_google.csv`, `df_apple.csv`) originate from the Data-X course materials.
 
 Additional references and inspiration from the Pandas open source project and the broader Python data science community.
 
